@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>培训与活动 - 课程思政资源库</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <style>
+        .banner {
+            /* background: url('/image/bcakGround_traing.png') no-repeat center; */
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 45vh;
+            width: 100%;
+            position: relative;
+        }
+        /* 导航栏样式统一 - 与首页完全一致 */
+        .navbar {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: none;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 80px;
+        }
+
+        .brand-title {
+            font-size: 40px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00, #FFC400);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', sans-serif;
+            white-space: nowrap;
+            position: relative;
+            left: -50px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            margin: 0 2px;
+            text-align: center;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 1px;
+        }
+
+        .nav-link:hover::after {
+            width: 60%;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFD700;
+        }
+
+        .top-nav {
+            padding: 20px 0; 
+            min-height: 70px; 
+        }
+
+
+        .main-banner {
+        padding: 40px 0; 
+        margin-bottom: 30px; 
+        }
+
+        /* 响应式设计 - 与首页完全一致 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .brand-title {
+                font-size: 24px;
+            }
+        }
+        
+        .banner {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            min-height: 45vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .banner-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .banner-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .banner-subtitle {
+            font-size: 24px;
+            opacity: 0.9;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.07);
+        }
+        
+        .article-title {
+            font-size: 2rem;
+            margin-bottom: .8rem;
+            color: #111827;
+        }
+        
+        .article-meta {
+            color: #6b7280;
+            margin-bottom: 1.2rem;
+        }
+        
+        .article-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #374151;
+        }
+        
+        .article-content ul {
+            margin-left: 1.2rem;
+            margin-bottom: 1rem;
+            color: #374151;
+        }
+        
+        .btn-register {
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: .7rem 1.2rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-register:hover {
+            background: #b91c1c;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #6b7280;
+            padding: 1rem 0;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-gray-50">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand-title">物流思政教育平台</div>
+            <div class="nav-menu">
+                <a href="../index/index.html" class="nav-link">课程思政资源库</a>
+                <a href="../VOCATIONAL/VOCATIONAL.html" class="nav-link">职业教育思政</a>
+                <a href="../CASES/cases.html" class="nav-link">思政案例专区</a>
+                <a href="../VIDEOS/videos.html" class="nav-link">课程思政案例视频</a>
+                <a href="../NEWS/NEWS2.html" class="nav-link">新闻公告</a>
+                <a href="../TRANIING/TRAINING.html" class="nav-link active">活动通知</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="banner">
+        <div class="banner-content">
+            <h1 class="banner-title">红色物流精神引领课程思政教学创新培训</h1>
+            <p class="banner-subtitle">深耕案例式教学，打造可复制的"思政+专业"实践模版</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <article class="article-content">
+            <h2 class="article-title">主题：红色物流精神引领课程思政教学创新培训</h2>
+            <div class="article-meta">时间：2026年5月8 - 9日 · 地点：延安求是大学经济与管理学院 · 报名截止：2026年5月3日</div>
+            <p>由党史+物流交叉学科专家团队牵头，深挖延安时期“物资运输生命线”“红色商道”等历史资源中的思政元素</p>
+            <h3>培训亮点</h3>
+            <ul>
+                <li> 独家模块：《延安红色物资供应链的当代育人启示》（关联“以人民为中心”发展思想）。
+                <li> -跨界融合：历史学、物流学、思政课教师跨学科协作备课，打破学科壁垒。</li>  
+                <li>成果导向：完成“红色物流+专业课程”教学设计方案，优秀案例直接纳入陕西省课程思政案例库。</li>
+            </ul>
+            <h3>对象</h3>
+            <p>陕西省内高校物流、管理类教师优先，限额50人。</p>
+            <h3>报名方式</h3>
+            <p>1. 填写官方报名表（入口见平台首页“培训报名”）<br>2. 发送邮件至 <a href="mailto:ldsyzbg@shx.edu.cn">ldsyzbg@shx.edu.cn</a>，邮件标题格式：姓名-单位-培训报名<br>3. 报名截止后3日内收到审核结果与缴费通知。</p>
+            <p>如需现场协助，可联系：向老师 128-xxxx-xxxx。</p>
+            <a class="btn-register" href="#" role="button">立即报名</a>
+        </article>
+    </main>
+    <script>
+        // 添加滚动动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const banner = document.querySelector('.banner-content');
+            banner.classList.add('animate-fade-in-up');
+        });
+    </script>
+
+</body>
+
+</html>

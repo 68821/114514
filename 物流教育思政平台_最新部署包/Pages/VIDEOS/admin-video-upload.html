@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员 - 课程思政视频上传</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .upload-area:hover {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        .upload-area.dragover {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        .preview-image {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background-color: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #ef4444;
+            transition: width 0.3s ease;
+        }
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .password-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+    <script>
+        const ADMIN_PASSWORD = 'admin2024';
+        let selectedVideo = null;
+        let selectedCover = null;
+        
+        // 全局函数定义
+        function verifyPassword() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === ADMIN_PASSWORD) {
+                sessionStorage.setItem('adminVideoAuthenticated', 'true');
+                document.getElementById('passwordModal').classList.add('hidden');
+                document.getElementById('mainContent').classList.remove('hidden');
+                loadVideoList();
+            } else {
+                document.getElementById('passwordError').classList.remove('hidden');
+            }
+        }
+        
+        function logout() {
+            sessionStorage.removeItem('adminVideoAuthenticated');
+            location.href = '../CASES/cases.html';
+        }
+
+        function handleFileSelect(e, type) {
+            handleFiles(e.target.files, type);
+        }
+
+        function handleFiles(files, type) {
+            const file = files[0];
+            if (!file) return;
+
+            if (type === 'video') {
+                const validTypes = ['.mp4', '.avi', '.mov', '.wmv', '.mkv'];
+                const fileExt = '.' + file.name.split('.').pop().toLowerCase();
+                if (!validTypes.includes(fileExt)) {
+                    alert('请选择有效的视频格式（MP4, AVI, MOV, WMV, MKV）');
+                    return;
+                }
+                if (file.size > 500 * 1024 * 1024) {
+                    alert('视频文件大小不能超过500MB');
+                    return;
+                }
+                selectedVideo = file;
+                showVideoPreview(file);
+            } else if (type === 'cover') {
+                const validTypes = ['.jpg', '.jpeg', '.png'];
+                const fileExt = '.' + file.name.split('.').pop().toLowerCase();
+                if (!validTypes.includes(fileExt)) {
+                    alert('请选择有效的图片格式（JPG, PNG）');
+                    return;
+                }
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('封面图大小不能超过5MB');
+                    return;
+                }
+                selectedCover = file;
+                showCoverPreview(file);
+            }
+            checkFormValidity();
+        }
+
+        function showVideoPreview(file) {
+            document.getElementById('videoFileName').textContent = file.name;
+            document.getElementById('videoFileSize').textContent = formatFileSize(file.size);
+            document.getElementById('videoPreview').classList.remove('hidden');
+            document.getElementById('videoUploadArea').classList.add('hidden');
+        }
+
+        function showCoverPreview(file) {
+            document.getElementById('coverFileName').textContent = file.name;
+            document.getElementById('coverFileSize').textContent = formatFileSize(file.size);
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('coverImage').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            document.getElementById('coverPreview').classList.remove('hidden');
+            document.getElementById('coverUploadArea').classList.add('hidden');
+        }
+
+        function removeVideo() {
+            selectedVideo = null;
+            document.getElementById('videoPreview').classList.add('hidden');
+            document.getElementById('videoUploadArea').classList.remove('hidden');
+            document.getElementById('videoInput').value = '';
+            checkFormValidity();
+        }
+
+        function removeCover() {
+            selectedCover = null;
+            document.getElementById('coverPreview').classList.add('hidden');
+            document.getElementById('coverUploadArea').classList.remove('hidden');
+            document.getElementById('coverInput').value = '';
+            checkFormValidity();
+        }
+
+        function checkFormValidity() {
+            const title = document.getElementById('videoTitle').value.trim();
+            const category = document.getElementById('videoCategory').value;
+            const description = document.getElementById('videoDescription').value.trim();
+            const isValid = title && category && description && selectedVideo;
+            document.getElementById('submitBtn').disabled = !isValid;
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function resetForm() {
+            document.getElementById('uploadForm').reset();
+            selectedVideo = null;
+            selectedCover = null;
+            document.getElementById('videoPreview').classList.add('hidden');
+            document.getElementById('videoUploadArea').classList.remove('hidden');
+            document.getElementById('coverPreview').classList.add('hidden');
+            document.getElementById('coverUploadArea').classList.remove('hidden');
+            document.getElementById('uploadProgress').classList.add('hidden');
+            checkFormValidity();
+        }
+
+        async function loadVideoList() {
+            try {
+                const response = await fetch('https://lg.xrcdx-mhp.top/api/videos');
+                const result = await response.json();
+                const videos = result.data || []; // 处理API响应格式
+                
+                const videoList = document.getElementById('videoList');
+                videoList.innerHTML = '';
+                
+                if (videos.length === 0) {
+                    videoList.innerHTML = '<p class="text-gray-500 text-center py-8">暂无视频</p>';
+                    return;
+                }
+                
+                videos.forEach(video => {
+                    const videoCard = document.createElement('div');
+                    videoCard.className = 'bg-white rounded-lg shadow-md overflow-hidden';
+                    videoCard.innerHTML = `
+                        <div class="aspect-video bg-gray-200">
+                            ${video.coverUrl ? `<img src="https://lg.xrcdx-mhp.top${video.coverUrl}" class="w-full h-full object-cover">` : `<div class="w-full h-full flex items-center justify-center text-gray-400"><i class="fas fa-video text-4xl"></i></div>`}
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-gray-900 mb-2">${video.title}</h3>
+                            <p class="text-sm text-gray-600 mb-1">分类：${getCategoryName(video.category)}</p>
+                            <p class="text-sm text-gray-600 mb-3">上传时间：${new Date(video.uploadDate).toLocaleDateString()}</p>
+                            <div class="flex space-x-2">
+                                <button onclick="deleteVideo('${video.id}')" class="text-red-600 hover:text-red-800 text-sm">
+                                    <i class="fas fa-trash mr-1"></i>删除
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    videoList.appendChild(videoCard);
+                });
+            } catch (error) {
+                console.error('加载视频列表失败：', error);
+            }
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'professional': '专业课程思政',
+                'basic': '基础课程思政',
+                'practice': '实践课程思政',
+                'case': '典型案例分析',
+                'lecture': '专家讲座'
+            };
+            return categories[category] || category;
+        }
+
+        async function deleteVideo(videoId) {
+            if (confirm('确定要删除这个视频吗？')) {
+                try {
+                    const response = await fetch(`https://lg.xrcdx-mhp.top/api/videos/${videoId}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    if (response.ok) {
+                        alert('视频删除成功！');
+                        loadVideoList();
+                    } else {
+                        alert('删除失败');
+                    }
+                } catch (error) {
+                    alert('删除时发生错误');
+                }
+            }
+        }
+
+        async function handleSubmit(e) {
+            e.preventDefault();
+            
+            if (!selectedVideo) {
+                alert('请选择视频文件');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('video', selectedVideo);
+            if (selectedCover) {
+                formData.append('cover', selectedCover);
+            }
+            formData.append('title', document.getElementById('videoTitle').value);
+            formData.append('category', document.getElementById('videoCategory').value);
+            formData.append('description', document.getElementById('videoDescription').value);
+
+            const progressDiv = document.getElementById('uploadProgress');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+
+            progressDiv.classList.remove('hidden');
+            progressText.textContent = '准备上传...';
+
+            try {
+                const xhr = new XMLHttpRequest();
+                
+                xhr.upload.addEventListener('progress', (e) => {
+                    if (e.lengthComputable) {
+                        const percentComplete = (e.loaded / e.total) * 100;
+                        progressFill.style.width = percentComplete + '%';
+                        progressText.textContent = `上传中... ${Math.round(percentComplete)}%`;
+                    } else {
+                        progressText.textContent = '上传中... 正在处理';
+                    }
+                });
+
+                xhr.addEventListener('load', () => {
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        if (xhr.status === 200 && response.success) {
+                            alert('视频上传成功！');
+                            resetForm();
+                            loadVideoList();
+                        } else {
+                            console.error('上传失败:', response);
+                            alert('上传失败：' + (response.message || '未知错误'));
+                        }
+                    } catch (e) {
+                        console.error('解析响应失败:', xhr.responseText);
+                        alert('上传失败：服务器响应格式错误');
+                    }
+                });
+
+                xhr.addEventListener('error', () => {
+                    console.error('网络错误');
+                    alert('上传失败：网络连接错误，请检查服务器是否运行');
+                });
+
+                xhr.addEventListener('timeout', () => {
+                    console.error('上传超时');
+                    alert('上传失败：连接超时，请检查网络或文件大小');
+                });
+
+                xhr.addEventListener('abort', () => {
+                    alert('上传已取消');
+                });
+
+                // 设置超时时间（10分钟）
+                xhr.timeout = 10 * 60 * 1000;
+                
+                xhr.open('POST', 'https://lg.xrcdx-mhp.top/api/video/upload');
+                xhr.send(formData);
+                
+            } catch (error) {
+                console.error('上传错误:', error);
+                alert('上传失败：' + error.message);
+            }
+        }
+
+        // 页面加载完成后检查认证状态
+        document.addEventListener('DOMContentLoaded', function() {
+            if (sessionStorage.getItem('adminVideoAuthenticated') === 'true') {
+                document.getElementById('passwordModal').classList.add('hidden');
+                document.getElementById('mainContent').classList.remove('hidden');
+                loadVideoList();
+            }
+            
+            // 绑定表单提交事件
+            document.getElementById('uploadForm').addEventListener('submit', handleSubmit);
+            
+            // 绑定输入验证事件
+            document.getElementById('videoTitle').addEventListener('input', checkFormValidity);
+            document.getElementById('videoCategory').addEventListener('change', checkFormValidity);
+            document.getElementById('videoDescription').addEventListener('input', checkFormValidity);
+        });
+        </script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- 密码验证模态框 -->
+    <div id="passwordModal" class="password-modal">
+        <div class="password-box">
+            <div class="text-center mb-6">
+                <i class="fas fa-lock text-4xl text-red-600 mb-4"></i>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">管理员验证</h2>
+                <p class="text-gray-600">请输入管理员密码以访问视频上传功能</p>
+            </div>
+            <input type="password" id="adminPassword" 
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 mb-4"
+                   placeholder="请输入管理员密码">
+            <button type="button" onclick="verifyPassword()" 
+                    class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition duration-300">
+                验证并进入
+            </button>
+            <p id="passwordError" class="text-red-600 text-sm mt-2 text-center hidden">密码错误，请重试</p>
+        </div>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <div id="mainContent" class="hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                            <i class="fas fa-video text-red-600 mr-3"></i>
+                            课程思政视频上传
+                        </h1>
+                        <p class="text-gray-600">管理员专用 - 上传课程思政案例视频</p>
+                    </div>
+                    <button onclick="logout()" class="text-red-600 hover:text-red-800">
+                        <i class="fas fa-sign-out-alt mr-2"></i>退出管理
+                    </button>
+                </div>
+
+                <form id="uploadForm" class="space-y-8">
+                    <!-- 视频信息 -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-heading mr-2"></i>视频名称 *
+                            </label>
+                            <input type="text" id="videoTitle" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                                   placeholder="请输入视频名称">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-tag mr-2"></i>视频分类 *
+                            </label>
+                            <select id="videoCategory" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                                <option value="">请选择分类</option>
+                                <option value="professional">专业课程思政</option>
+                                <option value="basic">基础课程思政</option>
+                                <option value="practice">实践课程思政</option>
+                                <option value="case">典型案例分析</option>
+                                <option value="lecture">专家讲座</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 视频介绍 -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-align-left mr-2"></i>视频介绍 *
+                        </label>
+                        <textarea id="videoDescription" required rows="4"
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                                  placeholder="请详细描述视频内容、思政元素融入点等..."></textarea>
+                    </div>
+
+                    <!-- 视频文件上传 -->
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-file-video mr-2"></i>视频文件上传
+                        </h3>
+                        <div id="videoUploadArea" class="upload-area p-8 text-center" onclick="document.getElementById('videoInput').click()">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-600 mb-2">拖拽视频文件到此处或点击选择</p>
+                            <p class="text-sm text-gray-500">支持 MP4, AVI, MOV, WMV, MKV 格式，最大 500MB</p>
+                            <input type="file" id="videoInput" accept=".mp4,.avi,.mov,.wmv,.mkv" class="hidden" onchange="handleFileSelect(event, 'video')">
+                        </div>
+                        <div id="videoPreview" class="mt-4 hidden">
+                            <div class="bg-white p-4 rounded-lg border">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <p class="font-medium text-gray-900" id="videoFileName"></p>
+                                        <p class="text-sm text-gray-500" id="videoFileSize"></p>
+                                    </div>
+                                    <button type="button" onclick="removeVideo()" class="text-red-600 hover:text-red-800">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 封面图上传 -->
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                            <i class="fas fa-image mr-2"></i>视频封面图
+                        </h3>
+                        <div id="coverUploadArea" class="upload-area p-6 text-center" onclick="document.getElementById('coverInput').click()">
+                            <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-3"></i>
+                            <p class="text-gray-600 mb-2">拖拽封面图到此处或点击选择</p>
+                            <p class="text-sm text-gray-500">支持 JPG, PNG 格式，建议尺寸 16:9，最大 5MB</p>
+                            <input type="file" id="coverInput" accept=".jpg,.jpeg,.png" class="hidden" onchange="handleFileSelect(event, 'cover')">
+                        </div>
+                        <div id="coverPreview" class="mt-4 hidden">
+                            <div class="flex items-center space-x-4">
+                                <img id="coverImage" class="preview-image" alt="封面预览">
+                                <div class="flex-1">
+                                    <p class="font-medium text-gray-900" id="coverFileName"></p>
+                                    <p class="text-sm text-gray-500" id="coverFileSize"></p>
+                                </div>
+                                <button type="button" onclick="removeCover()" class="text-red-600 hover:text-red-800">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 上传进度 -->
+                    <div id="uploadProgress" class="hidden">
+                        <div class="bg-white border border-gray-200 rounded-lg p-6">
+                            <h4 class="font-medium text-gray-900 mb-3">上传进度</h4>
+                            <div class="progress-bar mb-2">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <p class="text-sm text-gray-600" id="progressText">准备上传...</p>
+                        </div>
+                    </div>
+
+                    <!-- 提交按钮 -->
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" onclick="resetForm()" 
+                                class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                            重置表单
+                        </button>
+                        <button type="submit" 
+                                class="px-8 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50"
+                                id="submitBtn" disabled>
+                            <i class="fas fa-upload mr-2"></i>开始上传
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 已上传视频列表 -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">
+                        <i class="fas fa-list mr-2"></i>已上传视频
+                    </h2>
+                    <button onclick="loadVideoList()" class="text-red-600 hover:text-red-800">
+                        <i class="fas fa-sync-alt mr-2"></i>刷新列表
+                    </button>
+                </div>
+                <div id="videoList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 视频列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

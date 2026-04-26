@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>思政案例文件管理 - 物流思政教育平台</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <meta name="csrf-token" content="{{csrf-token}}">
+    <style>
+        :root {
+            --primary-color: #dc2626;
+            --primary-hover: #b91c1c;
+            --secondary-color: #f3f4f6;
+            --text-color: #1f2937;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', sans-serif;
+            background-color: #f9fafb;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            position: relative;
+        }
+
+        .brand-title {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00, #FFC400);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', sans-serif;
+            white-space: nowrap;
+            position: relative;
+            left: -50px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            margin: 0 2px;
+            text-align: center;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 1px;
+        }
+
+        .nav-link:hover::after {
+            width: 60%;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFD700;
+        }
+
+        .main-content {
+            margin-top: 80px;
+            min-height: 100vh;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            min-height: 45vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banner-content {
+            text-align: center;
+            color: white;
+        }
+
+        .banner-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .banner-subtitle {
+            font-size: 24px;
+            opacity: 0.9;
+        }
+
+        .file-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .file-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .file-icon.pdf { background: #fef2f2; color: #dc2626; }
+        .file-icon.doc { background: #eff6ff; color: #2563eb; }
+        .file-icon.ppt { background: #fefce8; color: #d97706; }
+        .file-icon.xls { background: #f0fdf4; color: #16a34a; }
+        .file-icon.zip { background: #f3f4f6; color: #6b7280; }
+        .file-icon.img { background: #fdf2f8; color: #ec4899; }
+
+        .upload-zone {
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .upload-zone.dragover {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .progress-bar {
+            background: #e5e7eb;
+            border-radius: 9999px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 9999px;
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f0fdf4;
+            color: #16a34a;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #dc2626;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            color: white;
+            font-weight: 500;
+            z-index: 9999;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success { background: #10b981; }
+        .toast.error { background: #ef4444; }
+        .toast.warning { background: #f59e0b; }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+            }
+            
+            .brand-title {
+                font-size: 20px;
+                margin-bottom: 1rem;
+                left: 0;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            
+            .nav-link {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand-title">物流思政教育平台</div>
+            <div class="nav-menu">
+                <a href="../index/index.html" class="nav-link">课程思政资源库</a>
+                <a href="../VOCATIONAL/VOCATIONAL.html" class="nav-link">职业教育思政</a>
+                <a href="../CASES/cases.html" class="nav-link active">思政案例专区</a>
+                <a href="../VIDEOS/videos.html" class="nav-link">课程思政案例视频</a>
+                <a href="../NEWS/NEWS2.html" class="nav-link">新闻公告</a>
+                <a href="../TRANIING/TRAINING.html" class="nav-link">活动通知</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="main-content">
+        <!-- 横幅区 -->
+        <div class="banner">
+            <div class="banner-content">
+                <h1 class="banner-title">思政案例文件管理</h1>
+                <p class="banner-subtitle">安全、高效的文件存储与分享平台</p>
+            </div>
+        </div>
+
+        <!-- 文件管理区域 -->
+        <div class="container mx-auto py-8 px-4">
+            <!-- 管理员上传区域 -->
+            <div id="admin-section" class="mb-8" style="display: none;">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold mb-4">
+                        <i class="fas fa-upload mr-2"></i>文件上传
+                    </h2>
+                    
+                    <!-- 上传区域 -->
+                    <div id="upload-zone" class="upload-zone mb-4">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-lg font-medium text-gray-700 mb-2">拖拽文件到此处或点击选择文件</p>
+                        <p class="text-sm text-gray-500 mb-4">支持 PDF、DOC、PPT、XLS、ZIP、图片等格式，单个文件最大 50MB</p>
+                        <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.gif" class="hidden">
+                        <button onclick="document.getElementById('file-input').click()" class="bg-red-600 text-white px-6 py-2 rounded-md hover:bg-red-700">
+                            选择文件
+                        </button>
+                    </div>
+
+                    <!-- 上传进度 -->
+                    <div id="upload-progress" class="hidden">
+                        <div class="mb-2">
+                            <span class="text-sm font-medium">上传进度：</span>
+                            <span id="progress-text" class="text-sm text-gray-600">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- 文件信息表单 -->
+                    <div id="file-form" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">文件标题</label>
+                                <input type="text" id="file-title" class="w-full p-2 border border-gray-300 rounded-md" placeholder="请输入文件标题">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">案例分类</label>
+                                <select id="file-category" class="w-full p-2 border border-gray-300 rounded-md">
+                                    <option value="">选择分类</option>
+                                    <option value="爱国主义教育">爱国主义教育</option>
+                                    <option value="社会主义核心价值观">社会主义核心价值观</option>
+                                    <option value="职业道德教育">职业道德教育</option>
+                                    <option value="社会责任教育">社会责任教育</option>
+                                    <option value="工匠精神培养">工匠精神培养</option>
+                                    <option value="创新精神教育">创新精神教育</option>
+                                    <option value="团队协作精神">团队协作精神</option>
+                                    <option value="环保意识教育">环保意识教育</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">文件描述</label>
+                            <textarea id="file-description" rows="3" class="w-full p-2 border border-gray-300 rounded-md" placeholder="请输入文件描述"></textarea>
+                        </div>
+                        <div class="mt-4 flex gap-4">
+                            <button onclick="uploadFile()" class="bg-red-600 text-white px-6 py-2 rounded-md hover:bg-red-700">
+                                确认上传
+                            </button>
+                            <button onclick="cancelUpload()" class="bg-gray-500 text-white px-6 py-2 rounded-md hover:bg-gray-600">
+                                取消
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 文件列表区域 -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">
+                        <i class="fas fa-folder mr-2"></i>文件列表
+                    </h2>
+                    <div class="flex gap-4">
+                        <select id="filter-category" class="p-2 border border-gray-300 rounded-md" onchange="filterFiles()">
+                            <option value="">所有分类</option>
+                            <option value="爱国主义教育">爱国主义教育</option>
+                            <option value="社会主义核心价值观">社会主义核心价值观</option>
+                            <option value="职业道德教育">职业道德教育</option>
+                            <option value="社会责任教育">社会责任教育</option>
+                            <option value="工匠精神培养">工匠精神培养</option>
+                            <option value="创新精神教育">创新精神教育</option>
+                            <option value="团队协作精神">团队协作精神</option>
+                            <option value="环保意识教育">环保意识教育</option>
+                        </select>
+                        <input type="text" id="search-files" placeholder="搜索文件..." 
+                               class="p-2 border border-gray-300 rounded-md" onkeyup="searchFiles()">
+                    </div>
+                </div>
+
+                <!-- 文件列表 -->
+                <div id="file-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 文件项将通过JavaScript动态加载 -->
+                </div>
+
+                <!-- 加载更多 -->
+                <div class="text-center mt-8">
+                    <button onclick="loadMoreFiles()" class="bg-gray-200 text-gray-700 px-6 py-2 rounded-md hover:bg-gray-300">
+                        加载更多
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="toast" class="toast"></div>
+
+    <!-- JavaScript -->
+    <script>
+        // 全局变量
+        let currentFiles = [];
+        let currentPage = 1;
+        const filesPerPage = 12;
+        let isAdmin = false; // 根据实际权限系统设置
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            checkUserPermissions();
+            loadFiles();
+            setupEventListeners();
+        });
+
+        // 检查用户权限
+        function checkUserPermissions() {
+            // 模拟权限检查，实际应从服务器获取
+            isAdmin = true; // 测试用，实际应根据登录状态
+            if (isAdmin) {
+                document.getElementById('admin-section').style.display = 'block';
+            }
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            const uploadZone = document.getElementById('upload-zone');
+            const fileInput = document.getElementById('file-input');
+
+            // 拖拽上传
+            uploadZone.addEventListener('dragover', handleDragOver);
+            uploadZone.addEventListener('dragleave', handleDragLeave);
+            uploadZone.addEventListener('drop', handleDrop);
+
+            // 文件选择
+            fileInput.addEventListener('change', handleFileSelect);
+        }
+
+        // 拖拽处理
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            
+            const files = Array.from(e.dataTransfer.files);
+            processSelectedFiles(files);
+        }
+
+        // 文件选择处理
+        function handleFileSelect(e) {
+            const files = Array.from(e.target.files);
+            processSelectedFiles(files);
+        }
+
+        // 处理选择的文件
+        function processSelectedFiles(files) {
+            // 验证文件
+            const validFiles = files.filter(file => {
+                const maxSize = 50 * 1024 * 1024; // 50MB
+                const allowedTypes = [
+                    'application/pdf',
+                    'application/msword',
+                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                    'application/vnd.ms-powerpoint',
+                    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+                    'application/vnd.ms-excel',
+                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    'application/zip',
+                    'image/jpeg',
+                    'image/png',
+                    'image/gif'
+                ];
+
+                if (file.size > maxSize) {
+                    showToast('文件大小不能超过50MB', 'error');
+                    return false;
+                }
+
+                if (!allowedTypes.includes(file.type)) {
+                    showToast('不支持的文件格式', 'error');
+                    return false;
+                }
+
+                return true;
+            });
+
+            if (validFiles.length > 0) {
+                showFileForm(validFiles[0]);
+            }
+        }
+
+        // 显示文件表单
+        function showFileForm(file) {
+            document.getElementById('file-form').classList.remove('hidden');
+            document.getElementById('file-title').value = file.name.replace(/\.[^/.]+$/, "");
+            
+            // 存储文件信息供上传使用
+            window.currentUploadFile = file;
+        }
+
+        // 取消上传
+        function cancelUpload() {
+            document.getElementById('file-form').classList.add('hidden');
+            document.getElementById('file-input').value = '';
+            window.currentUploadFile = null;
+        }
+
+        // 上传文件
+        async function uploadFile() {
+            if (!window.currentUploadFile) return;
+
+            const formData = new FormData();
+            formData.append('file', window.currentUploadFile);
+            formData.append('title', document.getElementById('file-title').value);
+            formData.append('category', document.getElementById('file-category').value);
+            formData.append('description', document.getElementById('file-description').value);
+
+            // 显示进度条
+            document.getElementById('upload-progress').classList.remove('hidden');
+            
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+                    }
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    showToast('文件上传成功', 'success');
+                    cancelUpload();
+                    loadFiles();
+                } else {
+                    throw new Error('上传失败');
+                }
+            } catch (error) {
+                showToast('上传失败: ' + error.message, 'error');
+            } finally {
+                document.getElementById('upload-progress').classList.add('hidden');
+            }
+        }
+
+        // 加载文件列表
+        async function loadFiles() {
+            try {
+                const response = await fetch(`/api/files?page=${currentPage}&limit=${filesPerPage}`);
+                const data = await response.json();
+                
+                currentFiles = data.files || [];
+                renderFileList(currentFiles);
+            } catch (error) {
+                console.error('加载文件失败:', error);
+                // 使用模拟数据
+                loadMockFiles();
+            }
+        }
+
+        // 加载模拟数据
+        function loadMockFiles() {
+            const mockFiles = [
+                {
+                    id: 1,
+                    name: '物流与国家安全案例分析.pdf',
+                    title: '物流与国家安全案例分析',
+                    category: '爱国主义教育',
+                    description: '通过物流供应链分析国家安全的重要性',
+                    size: '2.3MB',
+                    type: 'pdf',
+                    uploadDate: '2024-08-15',
+                    downloadCount: 156,
+                    uploader: '管理员'
+                },
+                {
+                    id: 2,
+                    name: '快递小哥诚信故事集.docx',
+                    title: '快递小哥诚信故事集',
+                    category: '社会主义核心价值观',
+                    description: '快递行业诚信案例合集',
+                    size: '1.8MB',
+                    type: 'doc',
+                    uploadDate: '2024-08-10',
+                    downloadCount: 89,
+                    uploader: '管理员'
+                },
+                {
+                    id: 3,
+                    name: '冷链物流职业道德规范.pptx',
+                    title: '冷链物流职业道德规范',
+                    category: '职业道德教育',
+                    description: '冷链物流中的职业道德要求',
+                    size: '4.2MB',
+                    type: 'ppt',
+                    uploadDate: '2024-08-05',
+                    downloadCount: 234,
+                    uploader: '管理员'
+                },
+                {
+                    id: 4,
+                    name: '物流环保案例图片集.zip',
+                    title: '物流环保案例图片集',
+                    category: '环保意识教育',
+                    description: '绿色物流环保案例图片集合',
+                    size: '8.7MB',
+                    type: 'zip',
+                    uploadDate: '2024-08-01',
+                    downloadCount: 67,
+                    uploader: '管理员'
+                }
+            ];
+            
+            currentFiles = mockFiles;
+            renderFileList(currentFiles);
+        }
+
+        // 渲染文件列表
+        function renderFileList(files) {
+            const fileList = document.getElementById('file-list');
+            
+            if (files.length === 0) {
+                fileList.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fas fa-folder-open text-6xl text-gray-300 mb-4"></i>
+                        <p class="text-gray-500 text-lg">暂无文件</p>
+                    </div>
+                `;
+                return;
+            }
+
+            fileList.innerHTML = files.map(file => `
+                <div class="file-card">
+                    <div class="p-6">
+                        <div class="flex items-start mb-4">
+                            <div class="file-icon ${file.type}">
+                                <i class="fas fa-${getFileIcon(file.type)}"></i>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <h3 class="font-semibold text-gray-900 truncate" title="${file.title}">${file.title}</h3>
+                                <p class="text-sm text-gray-500">${file.size} • ${file.uploadDate}</p>
+                                <span class="inline-block mt-1 px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded">
+                                    ${file.category}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-gray-600 mb-4 line-clamp-2">${file.description}</p>
+                        
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span><i class="fas fa-download mr-1"></i>${file.downloadCount}次下载</span>
+                            <span><i class="fas fa-user mr-1"></i>${file.uploader}</span>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="downloadFile(${file.id})" 
+                                    class="flex-1 bg-red-600 text-white px-3 py-2 rounded text-sm hover:bg-red-700">
+                                <i class="fas fa-download mr-1"></i>下载
+                            </button>
+                            ${isAdmin ? `
+                                <button onclick="deleteFile(${file.id})" 
+                                        class="bg-red-100 text-red-600 px-3 py-2 rounded text-sm hover:bg-red-200">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 获取文件图标
+        function getFileIcon(type) {
+            const icons = {
+                pdf: 'file-pdf',
+                doc: 'file-word',
+                docx: 'file-word',
+                ppt: 'file-powerpoint',
+                pptx: 'file-powerpoint',
+                xls: 'file-excel',
+                xlsx: 'file-excel',
+                zip: 'file-archive',
+                jpg: 'file-image',
+                jpeg: 'file-image',
+                png: 'file-image',
+                gif: 'file-image'
+            };
+            return icons[type] || 'file';
+        }
+
+        // 下载文件
+        async function downloadFile(fileId) {
+            try {
+                const response = await fetch(`/api/download/${fileId}`);
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `file_${fileId}`;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    
+                    showToast('下载成功', 'success');
+                    loadFiles(); // 刷新下载计数
+                } else {
+                    throw new Error('下载失败');
+                }
+            } catch (error) {
+                showToast('下载失败: ' + error.message, 'error');
+            }
+        }
+
+        // 删除文件（管理员）
+        async function deleteFile(fileId) {
+            if (!confirm('确定要删除这个文件吗？')) return;
+            
+            try {
+                const response = await fetch(`/api/files/${fileId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+                    }
+                });
+
+                if (response.ok) {
+                    showToast('文件删除成功', 'success');
+                    loadFiles();
+                } else {
+                    throw new Error('删除失败');
+                }
+            } catch (error) {
+                showToast('删除失败: ' + error.message, 'error');
+            }
+        }
+
+        // 搜索文件
+        function searchFiles() {
+            const searchTerm = document.getElementById('search-files').value.toLowerCase();
+            const filteredFiles = currentFiles.filter(file => 
+                file.title.toLowerCase().includes(searchTerm) ||
+                file.description.toLowerCase().includes(searchTerm) ||
+                file.category.toLowerCase().includes(searchTerm)
+            );
+            renderFileList(filteredFiles);
+        }
+
+        // 筛选文件
+        function filterFiles() {
+            const category = document.getElementById('filter-category').value;
+            const searchTerm = document.getElementById('search-files').value.toLowerCase();
+            
+            let filteredFiles = currentFiles;
+            
+            if (category) {
+                filteredFiles = filteredFiles.filter(file => file.category === category);
+            }
+            
+            if (searchTerm) {
+                filteredFiles = filteredFiles.filter(file => 
+                    file.title.toLowerCase().includes(searchTerm) ||
+                    file.description.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            renderFileList(filteredFiles);
+        }
+
+        // 加载更多文件
+        function loadMoreFiles() {
+            currentPage++;
+            loadFiles();
+        }
+
+        // 显示通知
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 文件大小格式化
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    </script>
+</body>
+</html> -->

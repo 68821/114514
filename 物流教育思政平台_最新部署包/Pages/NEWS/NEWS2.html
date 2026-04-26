@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻热点中心 - 邮政物流思政平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", sans-serif;
+        }
+
+        body {
+            background-color: #f3f4f6;
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .brand-title {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00, #FFC400);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            white-space: nowrap;
+            position: relative;
+            left: -50px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 60%;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFD700;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .brand-title {
+                font-size: 24px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* 横幅区域 */
+        .banner {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            min-height: 40vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 主要内容区 */
+        .main-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        /* 内容布局 */
+        .content-wrapper {
+            display: flex;
+            gap: 35px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 45px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            width: 320px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            padding: 16px;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.25);
+        }
+
+        .menu {
+            background-color: #f9fafb;
+            padding: 22px;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            margin-bottom: 25px;
+        }
+
+        .menu ul {
+            list-style: none;
+        }
+
+        .menu ul li {
+            margin: 14px 0;
+            padding: 14px 18px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .menu ul li::before {
+            content: "📌";
+            position: absolute;
+            left: 12px;
+            font-size: 14px;
+        }
+
+        .menu ul li a {
+            color: #dc2626;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            display: block;
+            padding-left: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .menu ul li:hover {
+            transform: translateX(6px);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.15);
+        }
+
+        .menu ul li a:hover {
+            color: #b91c1c;
+        }
+
+        /* 热门排行 */
+        .ranking-list {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 2px solid #fee2e2;
+        }
+
+        .ranking-list ol {
+            counter-reset: item;
+            list-style: none;
+            padding: 0;
+        }
+
+        .ranking-list li {
+            counter-increment: item;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f3f4f6;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            padding-left: 35px;
+        }
+
+        .ranking-list li::before {
+            content: counter(item);
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .ranking-list li:hover {
+            background: linear-gradient(90deg, #fef2f2, #ffffff);
+            padding-left: 42px;
+        }
+
+        .ranking-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* 新闻详情区域 */
+        .news-detail {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .breadcrumb {
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid #e5e7eb;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .breadcrumb a {
+            color: #dc2626;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: #b91c1c;
+        }
+
+        .article-title {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 34px;
+            font-weight: bold;
+            color: #1f2937;
+            line-height: 1.5;
+            padding: 30px 25px;
+            border-bottom: 4px solid #dc2626;
+            background: linear-gradient(to bottom, #fef2f2, #ffffff);
+            border-radius: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .article-meta {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 45px;
+            font-size: 14px;
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            padding: 28px 35px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .article-body {
+            color: #1f2937;
+            font-size: 17px;
+            text-align: justify;
+            letter-spacing: 0.3px;
+            word-spacing: 1.5px;
+            line-height: 2.3;
+        }
+
+        .article-body p {
+            margin-bottom: 28px;
+            text-indent: 2.5em;
+            text-align: justify;
+        }
+
+        .article-body h3 {
+            font-size: 25px;
+            font-weight: bold;
+            color: #dc2626;
+            margin: 50px 0 28px 0;
+            padding: 18px 22px;
+            background: linear-gradient(135deg, #fef2f2, #ffffff);
+            border-left: 6px solid #dc2626;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(220, 38, 38, 0.12);
+            letter-spacing: 0.5px;
+        }
+
+        .article-body strong {
+            color: #dc2626;
+            font-weight: 700;
+            padding: 0 4px;
+        }
+
+        .article-body ul {
+            margin: 25px 0;
+            padding-left: 45px;
+        }
+
+        .article-body ul li {
+            margin-bottom: 15px;
+            line-height: 2;
+            position: relative;
+            padding-left: 12px;
+        }
+
+        .article-body ul li::before {
+            content: "•";
+            color: #dc2626;
+            font-weight: bold;
+            position: absolute;
+            left: -18px;
+            font-size: 20px;
+        }
+
+        /* 重点提示框 */
+        .highlight-box {
+            background: linear-gradient(135deg, #fef2f2, #ffffff);
+            padding: 25px 30px;
+            border-left: 5px solid #dc2626;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.08);
+        }
+
+        .highlight-box p {
+            text-indent: 0 !important;
+            margin: 0;
+            font-weight: 600;
+            font-size: 18px;
+            color: #dc2626;
+        }
+
+        /* 数据展示框 */
+        .data-box {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            padding: 28px 32px;
+            border-radius: 14px;
+            border-left: 5px solid #0ea5e9;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.1);
+        }
+
+        .data-box ul {
+            margin: 0;
+            padding-left: 30px;
+        }
+
+        .data-box li {
+            margin-bottom: 18px;
+            padding: 8px 0;
+            border-bottom: 1px dashed #bae6fd;
+        }
+
+        .data-box li:last-child {
+            border-bottom: none;
+        }
+
+        /* 信息框 */
+        .info-box {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            padding: 25px 30px;
+            border-radius: 14px;
+            border: 2px dashed #dc2626;
+            margin: 30px 0;
+        }
+
+        .info-box p {
+            text-indent: 0 !important;
+            margin-bottom: 12px;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 思政教育框 */
+        .education-box {
+            background: linear-gradient(135deg, #fef2f2, #fff1f2);
+            padding: 35px 40px;
+            border-radius: 16px;
+            border: 2px solid #fda4af;
+            margin: 35px 0;
+            box-shadow: 0 4px 20px rgba(253, 164, 175, 0.15);
+        }
+
+        .education-box p {
+            text-indent: 0 !important;
+            margin-bottom: 25px;
+            line-height: 2.2;
+        }
+
+        .education-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-box strong {
+            font-size: 19px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* 学习要点框 */
+        .learning-box {
+            background: linear-gradient(135deg, #fef2f2, #fff7ed);
+            padding: 35px 40px;
+            border-radius: 16px;
+            border-left: 6px solid #dc2626;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.12);
+            margin: 40px 0;
+        }
+
+        .learning-box-title {
+            font-weight: bold;
+            font-size: 22px;
+            color: #dc2626;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .learning-box-title span {
+            font-size: 32px;
+            margin-right: 12px;
+        }
+
+        .learning-box ul {
+            padding-left: 35px;
+            margin: 0;
+        }
+
+        .learning-box li {
+            margin-bottom: 18px;
+            line-height: 2;
+            padding: 8px 0;
+        }
+
+        /* 上下篇导航 */
+        .article-nav {
+            margin-top: 50px;
+            padding-top: 35px;
+            border-top: 3px solid #e5e7eb;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #f9fafb, #ffffff);
+            border-radius: 14px;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            border-color: #dc2626;
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .nav-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fecaca, #fca5a5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover .nav-icon {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+        }
+
+        .nav-icon svg {
+            width: 24px;
+            height: 24px;
+            color: #dc2626;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover .nav-icon svg {
+            color: white;
+        }
+
+        .nav-content {
+            margin-left: 18px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nav-label {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 6px;
+        }
+
+        .nav-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1f2937;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover .nav-title {
+            color: #dc2626;
+        }
+
+        /* 底部导航栏 */
+        .bottom-nav {
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: white;
+            padding: 40px 30px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .bottom-nav a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 14px;
+        }
+
+        .bottom-nav a:hover {
+            color: white;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 悬停效果 */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand-title">物流思政教育平台</div>
+            <div class="nav-menu">
+                <a href="../index/index.html" class="nav-link">课程思政资源库</a>
+                <a href="../VOCATIONAL/VOCATIONAL.html" class="nav-link">职业教育思政</a>
+                <a href="../CASES/cases.html" class="nav-link">思政案例专区</a>
+                <a href="../VIDEOS/videos.html" class="nav-link">课程思政案例视频</a>
+                <a href="../NEWS/NEWS2.html" class="nav-link active">新闻公告</a>
+                <a href="../TRANIING/TRAINING.html" class="nav-link">活动通知</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 横幅区域 -->
+    <div class="banner">
+        <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-4 animate-fade-in-up drop-shadow-lg">
+                新闻热点中心
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-100 animate-fade-in-up drop-shadow-md">
+                行业资讯 · 政策解读 · 发展动态 · 思政前沿
+            </p>
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 内容包装器 -->
+        <div class="content-wrapper">
+            <!-- 侧边栏 -->
+
+            <div class="sidebar">
+                <div class="sidebar-title hover-lift">
+                    新闻分类导航
+                </div>
+                <div class="menu">
+                    <ul>
+                        <li><a href="../index/index.html">课程思政资源库</a></li>
+                        <li><a href="../BSKZ/BKSZ.html">本科课程思政</a></li>
+                        <li><a href="../VOCATIONAL/VOCATIONAL.html">职业教育思政</a></li>
+                        <li><a href="../CASES/cases.html">思政案例专区</a></li>
+                        <li><a href="../VIDEOS/videos.html">课程思政案例视频</a></li>
+                        <li><a href="../NEWS/NEWS2.html" class="active">新闻公告</a></li>
+                        <li><a href="../TRANIING/TRAINING.html">活动通知</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 热门新闻排行 -->
+                <div class="ranking-list">
+                    <div class="sidebar-title" style="margin-bottom: 18px;">
+                        热门新闻排行
+                    </div>
+                    <ol>
+                        <li>7 月经济数据发布</li>
+                        <li>物流业景气指数</li>
+                        <li>乡村振兴政策解读</li>
+                        <li>智慧物流发展新机遇</li>
+                        <li>绿色物流推进方案</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 新闻详情 -->
+            <div class="news-detail hover-lift">
+                <!-- 面包屑导航 -->
+                <div class="breadcrumb">
+                    <span class="text-gray-600">当前位置：</span>
+                    <a href="../index/index.html">首页</a>
+                    <span class="mx-2 text-gray-400">/</span>
+                    <a href="../NEWS/NEWS2.html">新闻热点中心</a>
+                    <span class="mx-2 text-gray-400">/</span>
+                    <span class="text-gray-800 font-semibold">正文</span>
+                </div>
+
+                <!-- 文章标题 -->
+                <h1 class="article-title">国家统计局：2025 年 7 月份国民经济运行情况</h1>
+                
+                <!-- 文章元信息 -->
+                <div class="article-meta">
+                    <div class="flex flex-wrap justify-center items-center gap-8">
+                        <span class="flex items-center bg-white px-5 py-3 rounded-full shadow-sm">
+                            <svg class="w-5 h-5 mr-3 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                            </svg>
+                            <strong>发布时间：</strong>2025-08-15 10:00
+                        </span>
+                        <span class="flex items-center bg-white px-5 py-3 rounded-full shadow-sm">
+                            <svg class="w-5 h-5 mr-3 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/>
+                            </svg>
+                            <strong>来源：</strong>国新办新闻发布会
+                        </span>
+                        <span class="flex items-center bg-white px-5 py-3 rounded-full shadow-sm">
+                            <svg class="w-5 h-5 mr-3 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <strong>阅读量：</strong>12,586
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 文章正文 -->
+                <div class="article-body">
+                    <!-- 核心提示 -->
+                    <div class="highlight-box">
+                        <p>
+                            【核心提示】8 月 15 日上午，国务院新闻办公室举行新闻发布会，介绍 2025 年 7 月份国民经济运行情况。国家统计局新闻发言人、总经济师、国民经济综合统计司司长付凌晖出席会议并回答记者提问。
+                        </p>
+                    </div>
+
+                    <p>
+                        7 月份，面对复杂严峻的国际环境和艰巨繁重的国内改革发展稳定任务，各地区各部门深入贯彻落实党中央、国务院决策部署，坚持稳中求进工作总基调，完整、准确、全面贯彻新发展理念，加快构建新发展格局，着力推动高质量发展，国民经济延续恢复向好的态势，运行总体平稳。
+                    </p>
+
+                    <h3>一、消费市场持续恢复，服务零售增长较快</h3>
+                    
+                    <p>
+                        7 月份，社会消费品零售总额<strong>38780 亿元</strong>，同比增长<strong>3.7%</strong>；环比下降 0.14%。按经营单位所在地分，城镇消费品零售额 33620 亿元，同比增长 3.6%；乡村消费品零售额 5160 亿元，增长 3.9%。按消费类型分，商品零售额 34276 亿元，增长 4.0%；餐饮收入 4504 亿元，增长 1.1%。
+                    </p>
+
+                    <p>
+                        <strong style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 4px 10px; border-radius: 6px;">从消费结构来看</strong>，商品零售增长较为稳健，反映出居民消费需求逐步恢复。餐饮收入增长相对温和，显示服务消费仍有进一步恢复空间。城乡消费均保持增长态势，乡村消费增速略高于城镇，体现了乡村振兴政策效果的持续显现。
+                    </p>
+
+                    <p>
+                        <strong style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); padding: 4px 10px; border-radius: 6px;">从区域分布来看</strong>，东部地区消费复苏势头强劲，中部地区稳步增长，西部地区增速加快，东北地区持续改善。区域协调发展格局正在形成，为经济高质量发展提供了有力支撑。
+                    </p>
+
+                    <h3>二、物流运行总体向好，行业结构持续优化</h3>
+                    
+                    <p>
+                        从物流运行情况来看，2025 年 7 月份全国社会物流总额达到<span style="color: #dc2626; font-weight: 700; font-size: 19px;">28.5 万亿元</span>，按可比价格计算，同比增长<span style="color: #dc2626; font-weight: 700; font-size: 19px;">5.8%</span>，比上半年加快 0.2 个百分点。其中：
+                    </p>
+
+                    <div class="data-box">
+                        <ul>
+                            <li><strong>工业品物流总额</strong>为 24.8 万亿元，同比增长 5.2%</li>
+                            <li><strong>农产品物流总额</strong>为 1.9 万亿元，同比增长 4.1%</li>
+                            <li><strong>进口货物物流总额</strong>为 1.8 万亿元，同比增长 8.9%</li>
+                            <li><strong>单位与居民物品物流总额</strong>为 1.2 万亿元，同比增长 12.3%</li>
+                        </ul>
+                    </div>
+
+                    <p>
+                        <strong>物流需求结构持续优化</strong>，高技术制造业物流需求增长较快，装备制造、高技术制造业物流需求同比分别增长 7.2% 和 10.5%，对全部物流需求增长贡献率超过六成。消费升级类商品物流需求快速增长，新能源汽车、太阳能电池、服务机器人等新兴产品物流需求同比分别增长 35.6%、28.9% 和 22.4%。
+                    </p>
+
+                    <h3>三、就业形势总体稳定，物价水平温和上涨</h3>
+                    
+                    <p>
+                        7 月份，全国城镇调查失业率为<strong>5.2%</strong>，与上月持平。其中，25-59 岁劳动力调查失业率为<strong>4.8%</strong>，继续保持较低水平。农民工总量 29856 万人，同比增长 1.6%。
+                    </p>
+
+                    <div class="info-box">
+                        <p><strong>CPI 数据：</strong>全国居民消费价格指数同比上涨 0.8%，涨幅比上月扩大 0.2 个百分点。其中，食品价格上涨 2.1%，非食品价格上涨 0.5%。</p>
+                        <p><strong>PPI 数据：</strong>工业生产者出厂价格指数同比下降 1.2%，降幅比上月收窄 0.5 个百分点。
+                    </div>
+
+                    <h3>四、思政教育启示与思考</h3>
+                    
+                    <div class="education-box">
+                        <p>
+                            <strong style="color: #dc2626;">第一，坚定发展信心。</strong>国民经济稳中向好的发展态势，充分彰显了中国特色社会主义制度的优越性，体现了党中央坚强领导和科学决策的重要性。同学们要深入学习领会习近平经济思想，理解中国经济发展的内在逻辑和巨大潜力。
+                        </p>
+                        <p>
+                            <strong style="color: #dc2626;">第二，把握发展机遇。</strong>物流行业的快速发展，特别是农村物流体系的不断完善、智慧物流的蓬勃兴起，为物流专业人才培养提出了新要求，也为我们提供了广阔的就业和发展空间。
+                        </p>
+                        <p>
+                            <strong style="color: #dc2626;">第三，强化责任担当。</strong>作为新时代物流人，我们要将专业知识学习与国家发展战略紧密结合，主动服务乡村振兴、区域协调发展、绿色低碳发展等国家重大战略，为实现中华民族伟大复兴的中国梦贡献物流力量。
+                        </p>
+                        <p>
+                            <strong style="color: #dc2626;">第四，提升综合素质。</strong>面对物流行业数字化、智能化、绿色化发展趋势，我们要加强学习，不断提升专业素养和实践能力，培养创新精神和国际视野，成为德智体美劳全面发展的高素质物流人才。
+                        </p>
+                    </div>
+
+                    <!-- 学习要点 -->
+                    <div class="learning-box">
+                        <div class="learning-box-title">
+                            <span></span> 学习要点
+                        </div>
+                        <ul>
+                            <li><strong>掌握国民经济运行的主要指标和分析方法</strong></li>
+                            <li><strong>理解物流行业发展趋势和政策导向</strong></li>
+                            <li><strong>认识物流专业在国家发展战略中的地位和作用</strong></li>
+                            <li><strong>明确个人职业发展规划和社会责任</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 上下篇导航 -->
+                <div class="article-nav">
+                    <div class="nav-grid">
+                        <a href="#" class="nav-item">
+                            <div class="nav-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                                </svg>
+                            </div>
+                            <div class="nav-content">
+                                <div class="nav-label">上一篇</div>
+                                <div class="nav-title">教育部召开课程思政建设推进会</div>
+                            </div>
+                        </a>
+                        <a href="#" class="nav-item">
+                            <div class="nav-content" style="text-align: right;">
+                                <div class="nav-label">下一篇</div>
+                                <div class="nav-title">现代物流人才培养研讨会通知</div>
+                            </div>
+                            <div class="nav-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="bottom-nav">
+        <div class="footer-container">
+            <p>&copy; 2026 邮政物流思政教育平台 保留所有权利.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频播放器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+        
+        .video-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .video-wrapper {
+            width: 100%;
+            max-width: 800px;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        video {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            display: block;
+        }
+        
+        .error-message {
+            text-align: center;
+            padding: 40px;
+            color: #ccc;
+        }
+        
+        .error-message i {
+            font-size: 48px;
+            color: #ff4757;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            border: 4px solid #333;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="header">
+        <h1 id="videoTitle">视频播放器</h1>
+        <button onclick="window.close()" class="btn">关闭</button>
+    </div>
+    
+    <div class="video-container">
+        <div class="video-wrapper">
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>正在加载视频...</p>
+            </div>
+            
+            <video id="videoPlayer" controls style="display: none;">
+                <source id="videoSource" type="video/mp4">
+                您的浏览器不支持视频播放。
+            </video>
+            
+            <div id="error" class="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>视频加载失败</h3>
+                <p>无法加载视频文件，可能的原因：</p>
+                <ul style="text-align: left; margin: 20px auto; max-width: 400px;">
+                    <li>视频文件不存在或已损坏</li>
+                    <li>网络连接问题</li>
+                    <li>浏览器不支持该视频格式</li>
+                </ul>
+                <div>
+                    <a id="downloadBtn" href="#" class="btn" target="_blank">
+                        <i class="fas fa-download"></i> 下载视频
+                    </a>
+                    <button onclick="history.back()" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> 返回
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取URL参数
+        function getUrlParameter(name) {
+            const url = new URL(location.href);
+            const value = url.searchParams.get(name);
+            return value ? decodeURIComponent(value) : '';
+        }
+
+        // 初始化播放器
+        function initPlayer() {
+            const videoUrl = getUrlParameter('url');
+            const title = getUrlParameter('title') || '视频播放';
+            
+            console.log('获取到的视频URL:', videoUrl);
+            console.log('获取到的标题:', title);
+            
+            if (!videoUrl) {
+                showError('未提供视频URL');
+                return;
+            }
+            
+            // 确保URL是完整的
+            const fullVideoUrl = videoUrl.startsWith('http') ? videoUrl : 
+                               videoUrl.startsWith('/') ? `https://lg.xrcdx-mhp.top${videoUrl}` : 
+                               `https://lg.xrcdx-mhp.top/${videoUrl}`;
+            
+            document.getElementById('videoTitle').textContent = title;
+            document.getElementById('downloadBtn').href = fullVideoUrl;
+            
+            const video = document.getElementById('videoPlayer');
+            const source = document.getElementById('videoSource');
+            
+            source.src = fullVideoUrl;
+            console.log('设置的视频源:', fullVideoUrl);
+            video.load();
+            
+            // 监听事件
+            video.addEventListener('loadeddata', function() {
+                console.log('视频数据已加载');
+                document.getElementById('loading').style.display = 'none';
+                video.style.display = 'block';
+            });
+            
+            video.addEventListener('loadstart', function() {
+                console.log('开始加载视频');
+            });
+            
+            video.addEventListener('progress', function() {
+                console.log('视频加载进度更新');
+            });
+            
+            video.addEventListener('loadedmetadata', function() {
+                console.log('视频元数据已加载');
+                console.log('视频时长:', video.duration);
+            });
+            
+            video.addEventListener('error', function(e) {
+                console.error('视频加载错误:', e);
+                console.error('错误代码:', video.error?.code);
+                console.error('错误信息:', video.error?.message);
+                showError('视频加载失败，请检查网络连接或联系管理员');
+            });
+            
+            video.addEventListener('stalled', function() {
+                console.warn('视频加载停滞');
+            });
+            
+            video.addEventListener('suspend', function() {
+                console.warn('视频加载被暂停');
+            });
+            
+            video.addEventListener('canplay', function() {
+                console.log('视频可以开始播放');
+                video.play().catch(e => {
+                    console.log('自动播放被阻止:', e);
+                });
+            });
+        }
+        
+        function showError(message) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('error').style.display = 'block';
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPlayer);
+    </script>
+</body>
+</html>

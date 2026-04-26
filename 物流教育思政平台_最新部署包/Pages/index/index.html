@@ -1,0 +1,679 @@
+ <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邮政物流思政教育平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="邮政物流思政教育平台 - 汇聚优质教学资源，助力思政教育创新">
+    <meta name="keywords" content="邮政物流,课程思政,教学资源,思政教育,物流管理,人才培养">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background: linear-gradient(135deg, #b93b3b, #dc2626) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: none;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            position: relative;
+        }
+
+        .brand-title {
+            font-size: 40px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00, #FFC400);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', sans-serif;
+            white-space: nowrap;
+            position: relative;
+            left: -50px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            margin: 0 2px;
+            text-align: center;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 1px;
+        }
+
+        .nav-link:hover::after {
+            width: 60%;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFD700;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            margin-top: 80px;
+            min-height: 100vh;
+        }
+
+        /* 横幅区域 */
+        .hero-section {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../../assets/images/backeGround01-DXQIDIwQ.png') center/cover no-repeat;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        /* 图片轮播区域 */
+        .carousel-section {
+            padding: 60px 0;
+            background: #f8fafc;
+        }
+
+        .carousel-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 60px 40px 40px;
+            color: white;
+        }
+
+        .carousel-caption h3 {
+            font-size: 28px;
+            margin: 0 0 12px;
+            font-weight: 700;
+        }
+
+        .carousel-caption p {
+            font-size: 16px;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-btn.prev {
+            left: 20px;
+        }
+
+        .carousel-btn.next {
+            right: 20px;
+        }
+
+        .carousel-btn i {
+            font-size: 20px;
+            color: #dc2626;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-indicators button.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* 资源统计区域 */
+        .stats-section {
+            background: #f8fafc;
+            padding: 60px 0;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 900;
+            color: #dc2626;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: #6b7280;
+        }
+
+        /* 资源分类区域 */
+        .resources-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            border-radius: 2px;
+        }
+
+        .resources-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .resource-card {
+            background: white;
+            border: 1px solid #f3f4f6;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .resource-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: white;
+            font-size: 28px;
+        }
+
+        .resource-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1f2937;
+        }
+
+        .resource-description {
+            color: #6b7280;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .resource-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -3px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand-title">物流思政教育平台</div>
+            <div class="nav-menu">
+                <a href="../index/index.html" class="nav-link active">课程思政资源库</a>
+                <a href="../VOCATIONAL/VOCATIONAL.html" class="nav-link">职业教育思政</a>
+                <a href="../CASES/cases.html" class="nav-link">思政案例专区</a>
+                <a href="../VIDEOS/videos.html" class="nav-link">课程思政案例视频</a>
+                <a href="../NEWS/NEWS2.html" class="nav-link">新闻公告</a>
+                <a href="../TRANIING/TRAINING.html" class="nav-link">活动通知</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="main-content">
+        <!-- 横幅区域 -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">邮政物流思政教育平台</h1>
+                <p class="hero-subtitle">汇聚优质教学资源，助力思政教育创新，培养新时代物流人才</p>
+            </div>
+        </section>
+
+        <!-- 图片轮播区域 -->
+        <section class="carousel-section">
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-track">
+                        <div class="carousel-slide">
+                            <img src="../index/page/1.png" >
+                            <div class="carousel-caption">
+                                <h3>精品教案展示</h3>
+                                <p>汇聚 200+ 精品教案，提供系统化教学资源</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="../index/page/2.png" alt="思政教育活动">
+                            <div class="carousel-caption">
+                                <h3>典型案例解析</h3>
+                                <p>150+ 物流行业典型案例，深入挖掘思政元素</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="../index/page/3.png" alt="实践教学基地">
+                            <div class="carousel-caption">
+                                <h3>视频课程资源</h3>
+                                <p>100+ 视频课程，生动展示物流思政教育实践</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="../index/page/4.png" alt="学术交流会议">
+                            <div class="carousel-caption">
+                                <h3>政策文件解读</h3>
+                                <p>50+ 政策文件，及时获取最新教育动态</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-btn prev" aria-label="上一张">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" aria-label="下一张">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <div class="carousel-indicators">
+                        <button class="active" data-slide="0" aria-label="第 1 张"></button>
+                        <button data-slide="1" aria-label="第 2 张"></button>
+                        <button data-slide="2" aria-label="第 3 张"></button>
+                        <button data-slide="3" aria-label="第 4 张"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 资源统计区域 -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">精品教案</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">典型案例</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">视频课程</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">政策文件</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 资源分类区域 -->
+        <section class="resources-section">
+            <h2 class="section-title">核心资源模块</h2>
+            <div class="resources-grid">
+
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <h3 class="resource-title">思政案例专区</h3>
+                    <p class="resource-description">精选物流行业典型案例，深入挖掘思政元素，提供系统化案例教学资源。</p>
+                    <a href="../CASES/cases.html" class="resource-link">立即访问</a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3 class="resource-title">课程思政案例视频</h3>
+                    <p class="resource-description">高质量视频教学资源，通过生动案例展示物流思政教育的实践应用。</p>
+                    <a href="../VIDEOS/videos.html" class="resource-link">立即访问</a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3 class="resource-title">新闻热点公告</h3>
+                    <p class="resource-description">最新物流教育政策解读、行业动态、活动通知，及时获取前沿资讯。</p>
+                    <a href="../NEWS/NEWS2.html" class="resource-link">立即访问</a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="resource-title">培训与活动通知</h3>
+                    <p class="resource-description">物流教育思政培训、研讨会、实践活动信息，提供专业发展机会。</p>
+                    <a href="../TRANIING/TRAINING.html" class="resource-link">立即访问</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 邮政物流思政教育平台 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 图片轮播功能
+        const carousel = document.querySelector('.carousel');
+        const track = carousel.querySelector('.carousel-track');
+        const slides = Array.from(track.children);
+        const prevBtn = carousel.querySelector('.prev');
+        const nextBtn = carousel.querySelector('.next');
+        const indicators = Array.from(carousel.querySelectorAll('.carousel-indicators button'));
+
+        let currentIndex = 0;
+        let autoPlayInterval;
+
+        // 更新轮播位置
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            // 更新指示器
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        // 下一张
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel();
+        }
+
+        // 上一张
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateCarousel();
+        }
+
+        // 跳转到指定幻灯片
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+            resetAutoPlay();
+        }
+
+        // 开始自动播放
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(nextSlide, 5000);
+        }
+
+        // 重置自动播放
+        function resetAutoPlay() {
+            clearInterval(autoPlayInterval);
+            startAutoPlay();
+        }
+
+        // 事件监听
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetAutoPlay();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetAutoPlay();
+        });
+
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                goToSlide(index);
+            });
+        });
+
+        // 鼠标悬停时暂停自动播放
+        carousel.addEventListener('mouseenter', () => {
+            clearInterval(autoPlayInterval);
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+            startAutoPlay();
+        });
+
+        // 初始化
+        startAutoPlay();
+    </script>
+</body>
+</html>

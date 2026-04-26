@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本科课程思政平台</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .custom-banner {
+            background-image: url('../../assets/images/backeGround01-DXQIDIwQ.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 50vh;
+            width: 100%;
+            position: relative;
+        }
+        
+        /* 导航栏样式统一 */
+        /* 导航栏样式统一 - 与首页完全一致 */
+        .navbar {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: none;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 80px;
+        }
+
+        .brand-title {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00, #FFC400);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', sans-serif;
+            white-space: nowrap;
+            position: relative;
+            left: -50px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            margin: 0 2px;
+            text-align: center;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 1px;
+        }
+
+        .nav-link:hover::after {
+            width: 60%;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFD700;
+        }
+
+        /* 响应式设计 - 与首页完全一致 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .brand-title {
+                font-size: 24px;
+            }
+        }
+
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+  <link rel="stylesheet" crossorigin href="../../assets/main-Dnub0yFD.css">
+</head>
+
+<body class="font-sans antialiased bg-gray-100">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="brand-title">物流思政教育平台</div>
+            <div class="nav-menu">
+               <a href="../index/index.html" class="nav-link">课程思政资源库</a>
+                <a href="../VOCATIONAL/VOCATIONAL.html" class="nav-link">职业教育思政</a>
+                <a href="../CASES/cases.html" class="nav-link">思政案例专区</a>
+                <a href="../VIDEOS/videos.html" class="nav-link">课程思政案例视频</a>
+                <a href="../NEWS/NEWS2.html" class="nav-link">新闻公告</a>
+                <a href="../TRANIING/TRAINING.html" class="nav-link">活动通知</a>
+            </div>
+        </div>
+    </nav> <!-- 标题区域 -->
+    <section id="home" class="custom-banner mt-16">
+
+    </section>
+
+
+    <!-- 发展历程 -->
+    <section id="development" class="py-16 bg-gray-100">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-6">发展历程</h2>
+            <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold mb-2 text-red-600">2019 年</h3>
+                    <p class="text-gray-600">
+                        中共中央办公厅、国务院办公厅印发《关于深化新时代学校思想政治理论课改革创新的若干意见》，明确提出要全面推进高校课程思政建设。
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold mb-2 text-red-600">2020 年</h3>
+                    <p class="text-gray-600">
+                        5月教育部印发《高等学校课程思政建设指导纲要》，全面部署课程思政建设。<br>
+                        9月教育部高等教育司发布《关于开展专业类课程思政教学指南研制工作的通知》，启动专业类课程思政教学指南研制工作。
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold mb-2 text-red-600">2021 年</h3>
+                    <p class="text-gray-600">
+                        9月教育部高等学校物流管理与工程类专业教学指导委员会专业类课程思政教学指南》研制。<br>
+                        12月中国物流与采购联合会、教育部高等学校物流管理与工程类专业教学指导委员会、全国物流职业教育教学指导委员会共同启动“全国物流类专业优秀课程思政案例征集活动”。
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold mb-2 text-red-600">2022 年</h3>
+                    <p class="text-gray-600">
+                        中国物流与采购联合会、全国物流职业教育教学指导委员会开展物流专业课程思政师资培训工作。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程资源 -->
+    <!-- 课程思政案例 -->
+    <!-- 课程思政案例 -->
+    <section id="ideological-education"
+        class="bg-gradient-to-br from-red-50 to-red-100 py-16 transition-all duration-300 hover:shadow-lg">
+        <div class="container mx-auto px-4">
+            <div
+                class="bg-white rounded-xl shadow-md overflow-hidden transform transition-all duration-500 hover:-translate-y-1">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-8 flex flex-col justify-center">
+                        <h2 class="text-3xl font-bold text-red-800 mb-4 relative">
+                            课程思政案例
+                            <span class="absolute bottom-0 left-0 w-20 h-1 bg-red-500 rounded-full"></span>
+                        </h2>
+                        <p class="text-gray-700 mt-6 leading-relaxed">
+                            聚焦高校本科物流类专业（物流管理、供应链管理、物流工程等），以"专业知识 + 思政深度融合"为核心，培养具有系统思维、战略视野、家国情怀的高层次物流人才。
+                        </p>
+                        <div class="mt-8 flex flex-wrap gap-4">
+                            <div
+                                class="bg-red-50 p-4 rounded-lg shadow-sm transform transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                                <div class="text-red-600 font-bold mb-2">课程思政</div>
+                                <p class="text-sm text-gray-600">专业课程与思政元素深度融合</p>
+                            </div>
+                            <div
+                                class="bg-red-50 p-4 rounded-lg shadow-sm transform transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                                <div class="text-red-600 font-bold mb-2">科研育人</div>
+                                <p class="text-sm text-gray-600">物流领域国家重大专项参与</p>
+                            </div>
+                            <div
+                                class="bg-red-50 p-4 rounded-lg shadow-sm transform transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                                <div class="text-red-600 font-bold mb-2">学术交流</div>
+                                <p class="text-sm text-gray-600">院士/行业专家前沿讲座</p>
+                            </div>
+                        </div>
+                        <a href="../BSKZ/BKSZ.html"
+                            class="mt-8 inline-block bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-all duration-300 transform hover:scale-105">
+                            了解详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                    <div class="relative h-[300px] md:h-auto"> <!-- 添加明确的高度 -->
+                        <img src="../../assets/images/bcakGround_trans-CVvqoq84.png" alt="本科思政教学" class="w-full h-full object-cover">
+                    
+                        <!-- 调整遮罩层透明度 -->
+                        <!-- <div class="absolute inset-0 bg-gradient-to-r from-red-900/20 to-transparent z-10"></div> -->
+                    
+                        <!-- 确保标签在遮罩层上方 -->
+                        <div class="absolute bottom-4 left-4 bg-white/90 px-4 py-2 rounded-lg shadow-md z-20">
+                            <p class="text-red-800 font-bold">国家级一流本科课程</p>
+                        </div>              </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 新闻公告 -->
+    <section id="news"
+        class="bg-gradient-to-br from-red-50 to-red-100 py-16 transition-all duration-300 hover:shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-red-800 mb-4 relative inline-block">
+                    新闻公告
+                    <span
+                        class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-red-500 rounded-full"></span>
+                </h2>
+                <p class="text-gray-700 max-w-2xl mx-auto">
+                    作为平台"信息中枢"，聚焦"行业政策解读、平台成果展示、前沿资讯共享"，打造"物流思政信息生态圈"。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- 新闻卡片1 -->
+                <div
+                    class="bg-white rounded-xl shadow-md overflow-hidden transform transition-all duration-500 hover:-translate-y-2 hover:shadow-xl group">
+                    <div class="relative overflow-hidden">
+                        <!-- 启用图片懒加载 -->
+                        <img src="https://picsum.photos/seed/news1/600/400" alt="政策新闻"
+                            class="w-full h-48 object-cover transform transition-transform duration-500 group-hover:scale-110"
+                            loading="lazy">
+                        <div class="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm">
+                            政策解读
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3
+                            class="text-xl font-bold text-gray-800 mb-2 group-hover:text-red-600 transition-colors duration-300">
+                            《"十四五"现代物流发展规划》思政要点解读</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-3">
+                            本文深度解析《规划》中蕴含的"双循环"发展格局、供应链安全、绿色低碳等思政元素，为高校物流专业课程思政建设提供政策依据...
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fa fa-calendar-o mr-1"></i> 2023-05-16</span>
+                            <a href="../NEWS/NEWS.html" class="text-red-600 text-sm hover:underline">阅读全文 <i
+                                    class="fa fa-angle-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 新闻卡片2 -->
+                <div
+                    class="bg-white rounded-xl shadow-md overflow-hidden transform transition-all duration-500 hover:-translate-y-2 hover:shadow-xl group">
+                    <div class="relative overflow-hidden">
+                        <!-- 启用图片懒加载 -->
+                        <img src="https://picsum.photos/seed/news2/600/400" alt="成果展示"
+                            class="w-full h-48 object-cover transform transition-transform duration-500 group-hover:scale-110"
+                            loading="lazy">
+                        <div class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm">
+                            成果展示
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3
+                            class="text-xl font-bold text-gray-800 mb-2 group-hover:text-green-600 transition-colors duration-300">
+                            我校物流专业课程思政案例入选国家级示范库</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-3">
+                            由我校物流学院教授团队打造的《供应链伦理与社会责任》课程思政案例，成功入选教育部首批课程思政示范课程教学案例库...
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fa fa-calendar-o mr-1"></i> 2023-06-22</span>
+                            <a href="../TRAINING/TRAINING.html" class="text-red-600 text-sm hover:underline">阅读全文 <i
+                                    class="fa fa-angle-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 新闻卡片3 -->
+                <div
+                    class="bg-white rounded-xl shadow-md overflow-hidden transform transition-all duration-500 hover:-translate-y-2 hover:shadow-xl group">
+                    <div class="relative overflow-hidden">
+                        <!-- 启用图片懒加载 -->
+                        <img src="https://picsum.photos/seed/news3/600/400" alt="前沿资讯"
+                            class="w-full h-48 object-cover transform transition-transform duration-500 group-hover:scale-110"
+                            loading="lazy">
+                        <div class="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm">
+                            前沿资讯
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3
+                            class="text-xl font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition-colors duration-300">
+                            AI技术如何重塑物流行业思政教育模式</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-3">
+                            随着ChatGPT、数字孪生等AI技术在物流领域的应用，如何将技术伦理、算法公平性等思政元素融入专业教学？本文探讨AI时代物流思政教育新路径...
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 text-sm"><i class="fa fa-calendar-o mr-1"></i> 2023-07-08</span>
+                            <a href="#" class="text-red-600 text-sm hover:underline">阅读全文 <i
+                                    class="fa fa-angle-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-10">
+                <a href="../NEWS/NEWS.html"
+                    class="inline-block bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-all duration-300 transform hover:scale-105">
+                    查看更多新闻 <i class="fa fa-angle-double-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

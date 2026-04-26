@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "id": "1",
+      "filename": "物流管理概论课程思政案例集.pdf",
+      "originalName": "物流管理概论课程思政案例集.pdf",
+      "mimetype": "application/pdf",
+      "size": 2457600,
+      "uploadDate": "2024-01-15T10:30:00Z",
+      "category": "物流管理",
+      "description": "物流管理概论课程思政教学案例合集，包含10个典型案例",
+      "uploader": "admin",
+      "downloadCount": 156
+    },
+    {
+      "id": "2",
+      "filename": "供应链管理中的绿色物流实践.docx",
+      "originalName": "供应链管理中的绿色物流实践.docx",
+      "mimetype": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "size": 1048576,
+      "uploadDate": "2024-01-20T14:15:00Z",
+      "category": "绿色物流",
+      "description": "探讨绿色物流在供应链管理中的重要性和实践案例",
+      "uploader": "admin",
+      "downloadCount": 89
+    },
+    {
+      "id": "3",
+      "filename": "智能物流技术发展趋势报告.pptx",
+      "originalName": "智能物流技术发展趋势报告.pptx",
+      "mimetype": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "size": 3670016,
+      "uploadDate": "2024-01-25T09:45:00Z",
+      "category": "智能物流",
+      "description": "智能物流技术发展趋势分析报告，包含AI、物联网等技术应用",
+      "uploader": "admin",
+      "downloadCount": 234
+    },
+    {
+      "id": "4",
+      "filename": "物流成本控制策略研究.pdf",
+      "originalName": "物流成本控制策略研究.pdf",
+      "mimetype": "application/pdf",
+      "size": 1572864,
+      "uploadDate": "2024-02-01T16:20:00Z",
+      "category": "成本控制",
+      "description": "物流企业成本控制策略的深入研究和案例分析",
+      "uploader": "admin",
+      "downloadCount": 67
+    }
+  ]
+}
